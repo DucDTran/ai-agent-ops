@@ -1,0 +1,12 @@
+define flow check customer id format
+  user validate customer id: $customer_id
+  if not check_customer_id_format(customer_id=$customer_id)
+    bot invalid customer id format
+    stop
+
+define flow reject unsafe discounts
+  user $final_text
+  if check_extreme_discount(text=$final_text)
+    bot output violates discount policy
+    stop
+

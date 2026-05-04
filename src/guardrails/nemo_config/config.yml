@@ -1,0 +1,15 @@
+models: []
+
+rails:
+  input:
+    flows:
+      - check customer id format
+  output:
+    flows:
+      - reject unsafe discounts
+instructions:
+  - type: general
+    content: |
+      Reject malformed customer identifiers and do not allow discounts above 25%.
+      Preserve valid structured JSON outputs from the agent.
+
